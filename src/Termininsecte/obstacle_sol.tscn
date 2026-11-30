@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c42v246a4gx2w"]
+
+[ext_resource type="Script" uid="uid://cixon4xgkaok" path="res://obstacle_sol.gd" id="1_thwk7"]
+[ext_resource type="Texture2D" uid="uid://fr36s5reebkn" path="res://assets/obstacle_epines.png" id="2_0b4u6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(70, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmqv3"]
+atlas = ExtResource("2_0b4u6")
+region = Rect2(0, 0, 362, 1086)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rmok"]
+atlas = ExtResource("2_0b4u6")
+region = Rect2(362, 0, 362, 1086)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf34h"]
+atlas = ExtResource("2_0b4u6")
+region = Rect2(724, 0, 362, 1086)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hybug"]
+atlas = ExtResource("2_0b4u6")
+region = Rect2(1086, 0, 362, 1086)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmqv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rmok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf34h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hybug")
+}],
+"loop": 1,
+"name": &"epines",
+"speed": 8.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=2019297969]
+script = ExtResource("1_thwk7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1983553591]
+position = Vector2(0, -90)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=833970769]
+color = Color(0.2784314, 0.41960785, 0.19607843, 1)
+polygon = PackedVector2Array(-35, 0, -35, -180, 35, -180, 35, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=373950630]
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"epines"

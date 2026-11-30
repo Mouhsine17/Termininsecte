@@ -1,9 +1,46 @@
 [gd_scene format=3 uid="uid://fyc22othl8cg"]
 
 [ext_resource type="Script" uid="uid://dxasu7bc7wgyj" path="res://scenes/plante.gd" id="1_s6mg7"]
+[ext_resource type="Texture2D" uid="uid://chndsed1sav36" path="res://assets/plante_vol.png" id="2_fu78k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
-radius = 25.0
+radius = 28.97
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhpdf"]
+atlas = ExtResource("2_fu78k")
+region = Rect2(1629, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj1sm"]
+atlas = ExtResource("2_fu78k")
+region = Rect2(1086, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnafh"]
+atlas = ExtResource("2_fu78k")
+region = Rect2(543, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rj6s3"]
+atlas = ExtResource("2_fu78k")
+region = Rect2(0, 0, 543, 724)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhpdf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aj1sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnafh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rj6s3")
+}],
+"loop": 1,
+"name": &"vol",
+"speed": 8.0
+}]
 
 [node name="Plante" type="Area2D" unique_id=1998918780]
 script = ExtResource("1_s6mg7")
@@ -12,5 +49,13 @@ script = ExtResource("1_s6mg7")
 shape = SubResource("CircleShape2D_1vivr")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1566987784]
+visible = false
 color = Color(0.4627451, 0.7254902, 0.2784314, 1)
 polygon = PackedVector2Array(-25, -20, 0, -28, 25, -15, 25, 15, 0, 28, -25, 20)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=808300198]
+position = Vector2(23.000002, 3.0000005)
+scale = Vector2(0.18, 0.18)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"vol"
+frame_progress = 0.19138467

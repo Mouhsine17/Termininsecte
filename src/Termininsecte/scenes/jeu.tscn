@@ -3,7 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://jtfqi24uoj2m" path="res://scenes/insecte.tscn" id="1_b6da0"]
 [ext_resource type="Script" uid="uid://dl803oxx2occ0" path="res://scenes/jeu.gd" id="1_fgnw0"]
 [ext_resource type="Script" uid="uid://bdwsb5j0265ts" path="res://scenes/decor.gd" id="2_mq4lt"]
+[ext_resource type="Script" uid="uid://cfydypuoivyk1" path="res://scenes/vies.gd" id="3_nmd05"]
+[ext_resource type="Script" uid="uid://bo8rhijv2dh7l" path="res://scenes/menu_pause.gd" id="3_r6v1x"]
 [ext_resource type="Texture2D" uid="uid://d3576y4oml603" path="res://assets/foret_jour.png" id="4_g5o8c"]
+[ext_resource type="Script" uid="uid://dp6ilmy58me77" path="res://scenes/debogage.gd" id="6_pw786"]
+[ext_resource type="AudioStream" uid="uid://bkmq351g88agr" path="res://assets/audio/iremos_forest_in_game.ogg" id="7_nm8ce"]
 
 [node name="Jeu" type="Node2D" unique_id=1742393311]
 script = ExtResource("1_fgnw0")
@@ -15,16 +19,17 @@ position = Vector2(200, 300)
 
 [node name="Vies" type="Label" parent="Interface" unique_id=848235312]
 offset_left = 20.0
-offset_top = 20.0
+offset_top = 10.0
 offset_right = 74.0
-offset_bottom = 43.0
+offset_bottom = 33.0
 text = "Vies : 3"
+script = ExtResource("3_nmd05")
 
 [node name="Distance" type="Label" parent="Interface" unique_id=698881584]
 offset_left = 20.0
-offset_top = 50.0
+offset_top = 60.0
 offset_right = 129.0
-offset_bottom = 73.0
+offset_bottom = 83.0
 text = "Distance : 0 m"
 
 [node name="Score" type="Label" parent="Interface" unique_id=1790898600]
@@ -38,7 +43,7 @@ text = "Score : 0"
 offset_left = 376.0
 offset_top = 224.0
 offset_right = 776.0
-offset_bottom = 424.0
+offset_bottom = 524.0
 
 [node name="Titre" type="Label" parent="Interface/Defaite" unique_id=743143168]
 layout_mode = 0
@@ -50,11 +55,77 @@ text = "Partie terminée !!"
 
 [node name="Rejouer" type="Button" parent="Interface/Defaite" unique_id=970686673]
 layout_mode = 0
-offset_left = 140.0
-offset_top = 110.0
-offset_right = 260.0
-offset_bottom = 155.0
+offset_left = 100.0
+offset_top = 115.0
+offset_right = 300.0
+offset_bottom = 160.0
 text = "Rejouer"
+
+[node name="MenuPrincipal" type="Button" parent="Interface/Defaite" unique_id=1555105270]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 170.0
+offset_right = 300.0
+offset_bottom = 215.0
+text = "Menu Principal"
+
+[node name="Quitter" type="Button" parent="Interface/Defaite" unique_id=661244466]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 225.0
+offset_right = 300.0
+offset_bottom = 270.0
+text = "Quitter
+"
+
+[node name="MenuPause" type="Panel" parent="Interface" unique_id=1553397162]
+process_mode = 3
+visible = false
+offset_left = 376.0
+offset_top = 174.0
+offset_right = 776.0
+offset_bottom = 474.0
+script = ExtResource("3_r6v1x")
+
+[node name="Titre" type="Label" parent="Interface/MenuPause" unique_id=1691203802]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 15.0
+offset_right = 250.0
+offset_bottom = 55.0
+text = "Pause"
+
+[node name="Reprendre" type="Button" parent="Interface/MenuPause" unique_id=163019151]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 65.0
+offset_right = 325.0
+offset_bottom = 110.0
+text = "Reprendre"
+
+[node name="Audio" type="Button" parent="Interface/MenuPause" unique_id=1899483952]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 120.0
+offset_right = 325.0
+offset_bottom = 165.0
+text = "Audio"
+
+[node name="MenuPrincipal" type="Button" parent="Interface/MenuPause" unique_id=1355266065]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 175.0
+offset_right = 325.0
+offset_bottom = 220.0
+text = "Menu Principale"
+
+[node name="Quitter" type="Button" parent="Interface/MenuPause" unique_id=139108909]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 230.0
+offset_right = 325.0
+offset_bottom = 275.0
+text = "Quitter"
 
 [node name="Decor" type="Node2D" parent="." unique_id=1003044359]
 z_index = -1
@@ -84,3 +155,14 @@ initial_velocity_max = 35.0
 scale_amount_min = 2.0
 scale_amount_max = 4.0
 color = Color(1, 0.9254902, 0.6509804, 0.5019608)
+
+[node name="Debogage" type="CanvasLayer" parent="." unique_id=752812388]
+layer = 100
+
+[node name="Affichage" type="Node2D" parent="Debogage" unique_id=607151188]
+script = ExtResource("6_pw786")
+
+[node name="MusiqueJeu" type="AudioStreamPlayer2D" parent="." unique_id=1541075211]
+stream = ExtResource("7_nm8ce")
+autoplay = true
+bus = &"Musique"

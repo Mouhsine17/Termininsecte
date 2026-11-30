@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://jqrtwxqv88a6"]
+
+[ext_resource type="Script" uid="uid://dulirlyxa8ci1" path="res://scenes/menu_principal.gd" id="1_i85hu"]
+[ext_resource type="AudioStream" uid="uid://bkmq351g88agr" path="res://assets/audio/iremos_forest_in_game.ogg" id="2_mk4g1"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lf1kt"]
+load_path = "res://.godot/imported/fond_menu.png-9b6933c93501207247abe05d0d740d2f.ctex"
+
+[node name="MenuPrincipal" type="Control" unique_id=378554887]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i85hu")
+
+[node name="Control" type="Control" parent="." unique_id=135183213]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fond" type="TextureRect" parent="." unique_id=1164073850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_lf1kt")
+expand_mode = 1
+
+[node name="ReglesJeu" type="AcceptDialog" parent="." unique_id=1215420227]
+title = "Régles du jeu"
+
+[node name="OptionsJeu" type="AcceptDialog" parent="." unique_id=1203420755]
+title = "Options"
+
+[node name="Reglages" type="VBoxContainer" parent="OptionsJeu" unique_id=466561537]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TitreMusique" type="Label" parent="OptionsJeu/Reglages" unique_id=1521343222]
+layout_mode = 2
+text = "Volume de la musique"
+
+[node name="VolumeMusique" type="HSlider" parent="OptionsJeu/Reglages" unique_id=257701759]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+value = 70.0
+
+[node name="TitreEffets" type="Label" parent="OptionsJeu/Reglages" unique_id=100909948]
+layout_mode = 2
+text = "Volume des effets sonore "
+
+[node name="VolumeEffets" type="HSlider" parent="OptionsJeu/Reglages" unique_id=540726091]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+value = 70.0
+
+[node name="Sourdine" type="CheckBox" parent="OptionsJeu/Reglages" unique_id=1981966279]
+layout_mode = 2
+text = "Couper tous les sons."
+
+[node name="Boutons" type="VBoxContainer" parent="." unique_id=1969630110]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 290.0
+offset_right = 726.0
+offset_bottom = 520.0
+theme_override_constants/separation = 7
+
+[node name="Jouer" type="Button" parent="Boutons" unique_id=90464303]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Jouer
+"
+
+[node name="Regles" type="Button" parent="Boutons" unique_id=1428720944]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Regles"
+
+[node name="Options" type="Button" parent="Boutons" unique_id=660329383]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Options"
+
+[node name="MeilleursScores" type="Button" parent="Boutons" unique_id=847447459]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Meilleurs scores"
+
+[node name="Quitter" type="Button" parent="Boutons" unique_id=55054170]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Quitter"
+
+[node name="MusiqueMenu" type="AudioStreamPlayer2D" parent="." unique_id=127159253]
+stream = ExtResource("2_mk4g1")
+autoplay = true
+bus = &"Musique"
+
+[node name="FenetreScores" type="AcceptDialog" parent="." unique_id=1801657762]
+title = "Meilleurs scores"

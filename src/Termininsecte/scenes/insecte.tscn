@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bvmbbt7seidh7" path="res://scenes/insecte.gd" id="1_6abo8"]
 [ext_resource type="Texture2D" uid="uid://cgcgu2r30g3xc" path="res://assets/insecte_vol_corrige.png" id="2_h6sjg"]
+[ext_resource type="AudioStream" uid="uid://colb1iqarhq2" path="res://assets/audio/laserSmall_000.ogg" id="3_kchnd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pykb3"]
 radius = 35.04
@@ -65,3 +66,9 @@ autoplay = "vol"
 
 [node name="SortieTir" type="Marker2D" parent="." unique_id=989881090]
 position = Vector2(65, -6)
+
+[node name="SonTir" type="AudioStreamPlayer2D" parent="." unique_id=1530437492]
+stream = ExtResource("3_kchnd")
+volume_db = 8.0
+max_polyphony = 4
+bus = &"Effets"

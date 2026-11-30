@@ -45,26 +45,33 @@ func tirer() -> void:
 	var projectile = PROJECTILE.instantiate()
 	get_parent().add_child(projectile)
 	projectile.global_position = $SortieTir.global_position
-	
+
+	$SonTir.pitch_scale = randf_range(0.95, 1.05)
+	$SonTir.play()
 
 func recevoir_degats() -> void:
-	if invincible:
+	if invincible or vies <= 0:
 		return
 
 	invincible = true
 	vies -= 1
 
+	AudioGlobal.jouer_degats()
+
+	# Mettre à jour les cœurs.
 	var affichage = get_parent().get_node("Interface/Vies")
-	affichage.text = "Vies : " + str(vies)
+	affichage.mettre_a_jour(vies)
 
 	if vies <= 0:
 		get_parent().call_deferred("terminer_partie")
 		return
 
+	# Conserver le clignotement de l'insecte.
 	for i in range(6):
 		modulate.a = 0.3
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.1, false).timeout
+
 		modulate.a = 1.0
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.1, false).timeout
 
 	invincible = false
