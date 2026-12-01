@@ -16,20 +16,23 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.pressed and not event.echo:
-			if event.physical_keycode == KEY_P:
-				# On ne peut pas ouvrir la pause après une défaite.
-				if get_parent().get_node("Defaite").visible:
-					return
+	if not event.is_action_pressed("pause"):
+		return
 
-				if visible:
-					reprendre()
-				else:
-					ouvrir_pause()
+	# Laisser la combinaison de sortie prioritaire.
+	if Input.is_action_pressed("quit"):
+		return
 
-				get_viewport().set_input_as_handled()
+	# Ne pas ouvrir la pause après la fin de partie.
+	if get_parent().get_node("Defaite").visible:
+		return
 
+	if visible:
+		reprendre()
+	else:
+		ouvrir_pause()
+
+	get_viewport().set_input_as_handled()
 
 func ouvrir_pause() -> void:
 	show()

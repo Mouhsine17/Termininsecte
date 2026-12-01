@@ -4,6 +4,7 @@ var son_clic: AudioStreamPlayer
 
 var sons_impacts: Dictionary = {}
 func _ready() -> void:
+	configurer_menus_arcade()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	# Lecteur commun à tous les menus.
@@ -176,3 +177,63 @@ func creer_impact(destruction: bool) -> AudioStreamWAV:
 	son.data = donnees
 
 	return son
+
+
+func is_on_arcade() -> bool:
+	return OS.get_executable_path().to_lower().contains("/home/prof/")
+
+
+func manage_end_game() -> void:
+	if is_on_arcade():
+		if (
+			Input.is_action_pressed("hotkey")
+			and Input.is_action_pressed("quit")
+		):
+			get_tree().quit()
+	else:
+		if Input.is_action_just_pressed("quit"):
+			get_tree().quit()
+
+
+func _process(_delta: float) -> void:
+	manage_end_game()
+	
+func configurer_menus_arcade() -> void:
+	ajouter_axe_menu("ui_left", JOY_AXIS_LEFT_X, -1.0)
+	ajouter_axe_menu("ui_right", JOY_AXIS_LEFT_X, 1.0)
+	ajouter_axe_menu("ui_up", JOY_AXIS_LEFT_Y, -1.0)
+	ajouter_axe_menu("ui_down", JOY_AXIS_LEFT_Y, 1.0)
+
+	# Index 3 : bouton A de la borne, selon le tableau du prof.
+	ajouter_bouton_menu("ui_accept", JOY_BUTTON_Y)
+
+	# Index 1 : bouton B de la borne.
+	ajouter_bouton_menu("ui_cancel", JOY_BUTTON_B)
+
+
+func ajouter_axe_menu(
+	action: String,
+	axe: JoyAxis,
+	direction: float
+) -> void:
+	var evenement := InputEventJoypadMotion.new()
+	evenement.device = -1
+	evenement.axis = axe
+	evenement.axis_value = direction
+
+	InputMap.action_set_deadzone(action, 0.4)
+
+	if not InputMap.action_has_event(action, evenement):
+		InputMap.action_add_event(action, evenement)
+
+
+func ajouter_bouton_menu(
+	action: String,
+	bouton: JoyButton
+) -> void:
+	var evenement := InputEventJoypadButton.new()
+	evenement.device = -1
+	evenement.button_index = bouton
+
+	if not InputMap.action_has_event(action, evenement):
+		InputMap.action_add_event(action, evenement)

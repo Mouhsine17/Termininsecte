@@ -380,7 +380,19 @@ func quitter() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey:
-		if event.pressed and not event.echo:
-			if event.physical_keycode == KEY_F10:
+		if not event.pressed or event.echo:
+			return
+
+		if $Interface/Defaite.visible:
+			return
+
+		match event.physical_keycode:
+			KEY_F9:
+				$Insecte.vies = 0
+				$Interface/Vies.mettre_a_jour(0)
+				terminer_partie(false)
+				get_viewport().set_input_as_handled()
+
+			KEY_F10:
 				terminer_partie(true)
 				get_viewport().set_input_as_handled()
