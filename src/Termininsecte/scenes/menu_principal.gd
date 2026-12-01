@@ -26,7 +26,36 @@ func quitter() -> void:
 	get_tree().quit()
 
 func afficher_regles() -> void:
-	$ReglesJeu.popup_centered(Vector2i(650, 450))
+	$ReglesJeu.title = "Règles de Termininsecte"
+
+	$ReglesJeu.dialog_text = """OBJECTIF
+Atteins 2 000 mètres sans perdre tes trois cœurs.
+
+COMMANDES
+Espace maintenu : monter. Relâcher : descendre.
+X maintenu : tirer en continu.
+P : mettre en pause ou reprendre.
+Ctrl + M : couper ou réactiver tous les sons.
+
+DANGERS ET POINTS
+Plantes volantes : détruis-les ou esquive-les.
+Une plante rouge prépare une charge : change de direction !
+Épines : elles poussent du sol ou du plafond et résistent aux tirs.
+Exemple : monte pour éviter une tige venant du sol.
+Chaque plante volante détruite rapporte 100 points.
+Un contact avec un danger retire un cœur.
+L'insecte clignote pendant sa courte période d'invincibilité.
+Tous les 200 mètres, la difficulté augmente.
+
+FIN DE PARTIE
+Zéro cœur : défaite. Atteindre 2 000 mètres : victoire.
+Tu peux ensuite rejouer, revenir au menu ou quitter.
+
+RACCOURCIS DE TEST
+F10 : afficher directement la victoire.
+F12 : afficher ou masquer les données de débogage."""
+
+	$ReglesJeu.popup_centered(Vector2i(800, 580))
 
 func afficher_options() -> void:
 	var bus_musique := AudioServer.get_bus_index("Musique")

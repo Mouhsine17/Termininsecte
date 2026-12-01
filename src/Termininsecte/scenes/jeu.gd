@@ -37,21 +37,24 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# Défilement plus rapide dès le premier niveau.
+	# Faire avancer la distance : un niveau toutes les 16 secondes.
+	distance += 12.5 * delta
+	niveau = int(distance / 200.0) + 1
+
+	# Régler la vitesse une seule fois.
 	$Decor.vitesse = minf(
-		400.0 + (niveau - 1) * 60.0,
-		900.0
+		650.0 + (niveau - 1) * 75.0,
+		1000.0
 	)
 
-	# La distance suit la vitesse du défilement.
-	distance += 10.0 * delta
-	niveau = int(distance / 200.0) + 1
-	if distance >= DISTANCE_VICTOIRE:
-		terminer_partie(true)
-		return
 	texte_distance.text = "Distance : %d m | Niveau %d" % [
 		int(distance), niveau
 	]
+
+	# Vérifier la victoire.
+	if distance >= DISTANCE_VICTOIRE:
+		terminer_partie(true)
+		return
 
 	# Apparition des plantes volantes.
 	delai_plante -= delta
@@ -61,7 +64,7 @@ func _process(delta: float) -> void:
 
 		delai_plante = maxf(
 			0.45,
-			1.15 - (niveau - 1) * 0.10
+			1.05 - (niveau - 1) * 0.10
 		)
 
 	# Apparition des obstacles.
@@ -71,12 +74,10 @@ func _process(delta: float) -> void:
 		if creer_obstacle():
 			delai_obstacle = maxf(
 				0.85,
-				1.6 - (niveau - 1) * 0.10
+				1.4 - (niveau - 1) * 0.10
 			)
 		else:
-			# Réessayer plus tard si aucun passage n'est trouvé.
 			delai_obstacle = 0.25
-
 
 func creer_plante() -> void:
 	var plante = PLANTE.instantiate()
@@ -103,8 +104,8 @@ func creer_plante() -> void:
 	)
 
 	plante.vitesse = minf(
-		520.0 + (niveau - 1) * 70.0,
-		1150.0
+		700.0 + (niveau - 1) * 80.0,
+		1300.0
 	)
 
 	add_child(plante)
