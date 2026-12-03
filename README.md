@@ -146,3 +146,17 @@ Le suivi utilise un Kanban GitHub avec les colonnes **Backlog**, **To do**, **In
 - **Illustrations et feuilles de sprites :** générées avec ChatGPT, puis intégrées et animées dans Godot.
 - **Accompagnement technique et rédaction :** assistance de ChatGPT pendant le développement.
 - **Inspiration du principe de jeu :** Jetpack Joyride.
+
+## Aperçu du jeu
+
+### Menu principal
+
+![Menu principal de Termininsecte](docs/images/menu.png)
+
+### Partie en cours
+
+![L’insecte face aux plantes carnivores et aux obstacles](docs/images/gameplay.png)
+
+### Écran de fin
+
+![Résultat de la partie](docs/images/fin.png)
